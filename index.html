@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Terminal | Portfolio</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #58a6ff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #terminal {
+            width: 80%;
+            max-width: 800px;
+            background: #161b22;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #30363d;
+        }
+        .command { color: #7ee787; }
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: #58a6ff;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        #output { white-space: pre-wrap; margin-bottom: 10px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<div id="terminal">
+    <div id="output">Welcome to Monarch-OS v1.0.0...
+Type 'help' to see available commands.</div>
+    <span class="command">guest@github:~$</span>
+    <span id="input"></span><span class="cursor"></span>
+</div>
+
+<script>
+    const output = document.getElementById('output');
+    let currentInput = "";
+
+    const commands = {
+        'help': "Available commands: about, projects, contact, clear",
+        'about': "Full Stack Developer specializing in Java, Spring Boot, and React.",
+        'projects': "1. Monarch ERP - Enterprise Resource Planning\n2. Gearnest - Dockerized Spring Apps\n3. MonarchERP - SpringBoot + React ERP System",
+        'contact': "Find me on GitHub: github.com/Tusharnp16",
+        'clear': "clear"
+    };
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === "Enter") {
+            processCommand(currentInput.toLowerCase().trim());
+            currentInput = "";
+        } else if (e.key === "Backspace") {
+            currentInput = currentInput.slice(0, -1);
+        } else if (e.key.length === 1) {
+            currentInput += e.key;
+        }
+        document.getElementById('input').innerText = currentInput;
+    });
+
+    function processCommand(cmd) {
+        if (cmd === 'clear') {
+            output.innerText = "";
+        } else {
+            const response = commands[cmd] || `Command not found: ${cmd}. Type 'help' for options.`;
+            output.innerText += `\nguest@github:~$ ${cmd}\n${response}\n`;
+        }
+    }
+</script>
+</body>
+</html>
